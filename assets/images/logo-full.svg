@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 44" fill="none" role="img" aria-label="RSAtero — Research &amp; Study Assistant">
+  <!-- Mark -->
+  <rect x="2" y="2" width="40" height="40" rx="11" fill="#0F2137"/>
+  <path d="M11.5 16.2C11.5 15.26 12.26 14.5 13.2 14.5H16.8C19.2 14.5 21.1 15.7 22 17.6V29.8C21 28.6 19.2 27.9 17.1 27.9H13.2C12.26 27.9 11.5 27.14 11.5 26.2V16.2Z" stroke="#F8FAFC" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M32.5 16.2C32.5 15.26 31.74 14.5 30.8 14.5H27.2C24.8 14.5 22.9 15.7 22 17.6V29.8C23 28.6 24.8 27.9 26.9 27.9H30.8C31.74 27.9 32.5 27.14 32.5 26.2V16.2Z" stroke="#F8FAFC" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M22 7.6L23.15 10.85L26.4 12L23.15 13.15L22 16.4L20.85 13.15L17.6 12L20.85 10.85L22 7.6Z" fill="#2DD4BF"/>
+  <path d="M15.5 32.2H28.5" stroke="#2DD4BF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Wordmark -->
+  <text x="54" y="24" fill="#0F1E33" font-family="Vazirmatn, system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3">RSA<tspan fill="#0F766E">tero</tspan></text>
+  <text x="54" y="37" fill="#5B6B7F" font-family="Vazirmatn, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.4">RESEARCH WORKSPACE</text>
+</svg>

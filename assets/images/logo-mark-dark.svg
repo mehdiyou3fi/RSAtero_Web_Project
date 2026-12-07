@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" role="img" aria-label="نشان RSAtero">
+  <rect x="2" y="2" width="36" height="36" rx="10" fill="#162A44" stroke="#2B4466" stroke-width="1.2"/>
+  <path d="M10.5 15.2C10.5 14.32 11.22 13.6 12.1 13.6H15.4C17.6 13.6 19.3 14.7 20 16.4V27.6C19.1 26.5 17.5 25.9 15.6 25.9H12.1C11.22 25.9 10.5 25.18 10.5 24.3V15.2Z" stroke="#F1F5F9" stroke-width="1.85" stroke-linejoin="round"/>
+  <path d="M29.5 15.2C29.5 14.32 28.78 13.6 27.9 13.6H24.6C22.4 13.6 20.7 14.7 20 16.4V27.6C20.9 26.5 22.5 25.9 24.4 25.9H27.9C28.78 25.9 29.5 25.18 29.5 24.3V15.2Z" stroke="#F1F5F9" stroke-width="1.85" stroke-linejoin="round"/>
+  <path d="M20 7.2L21.05 10.15L24 11.2L21.05 12.25L20 15.2L18.95 12.25L16 11.2L18.95 10.15L20 7.2Z" fill="#2DD4BF"/>
+  <path d="M14 29.8H26" stroke="#2DD4BF" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+</svg>

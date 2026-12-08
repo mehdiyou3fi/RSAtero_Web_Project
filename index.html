@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSAtero — ورود و ثبت‌نام</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <script src="assets/js/ui/theme.js"></script>
+  <script src="assets/js/config/tailwind-config.js"></script>
+  <script src="assets/js/vendor/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body class="rs-auth-shell">
+  <!-- نوار بالای شیشه‌ای مینیمال -->
+  <header class="w-full max-w-6xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between">
+    <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="RSAtero — صفحه ورود">
+      <img src="assets/images/logo-full.svg" alt="RSAtero" class="h-9 w-auto rs-logo-light" />
+      <img src="assets/images/logo-full-dark.svg" alt="RSAtero" class="h-9 w-auto rs-logo-dark" />
+    </a>
+
+    <button type="button" id="auth-theme-btn" class="rs-theme-btn" aria-label="تغییر تم روشن یا تیره">
+      <span data-theme-icon></span>
+      <span data-theme-label>حالت تیره</span>
+    </button>
+  </header>
+
+  <!-- چیدمان Split-Screen مدرن -->
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-8 py-6 sm:py-10">
+    <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center rs-animate-in">
+      <!-- ستون فرم ورود و ثبت‌نام -->
+      <div class="lg:col-span-5 w-full max-w-[460px] mx-auto space-y-5">
+        <div class="space-y-1.5">
+          <span class="rs-badge rs-badge-brand">فضای کاری پژوهشگران</span>
+          <h1 id="auth-page-heading" class="text-2xl sm:text-[26px] font-bold rs-text-heading tracking-tight mt-2">ورود به حساب کاربری</h1>
+          <p id="auth-page-subtitle" class="text-sm rs-text-muted">برای مدیریت مقالات، خلاصه‌ها و یادداشت‌های پژوهشی وارد شوید</p>
+        </div>
+
+        <section class="rs-auth-card" aria-label="فرم احراز هویت">
+          <!-- تب جابه‌جایی ورود و ثبت‌نام -->
+          <div class="rs-tabs w-full mb-5" role="tablist">
+            <button type="button" id="tab-login" role="tab" aria-selected="true" class="rs-tab-btn is-active">
+              ورود
+            </button>
+            <button type="button" id="tab-register" role="tab" aria-selected="false" class="rs-tab-btn">
+              ثبت‌نام پژوهشگر
+            </button>
+          </div>
+
+          <div id="auth-alert" class="hidden mb-4 rs-callout" role="alert"></div>
+
+          <!-- فرم ورود -->
+          <form id="login-form" class="space-y-4" novalidate>
+            <div>
+              <label for="login-email" class="rs-label">ایمیل دانشگاهی یا شخصی</label>
+              <input id="login-email" type="email" autocomplete="email" class="rs-input ltr-block" placeholder="name@rsatero.ir" required />
+              <div id="login-email-error" class="rs-field-error hidden"></div>
+            </div>
+
+            <div>
+              <label for="login-password" class="rs-label">رمز عبور</label>
+              <div class="rs-password-wrap">
+                <input id="login-password" type="password" autocomplete="current-password" class="rs-input ltr-block" placeholder="••••••••" required />
+                <button
+                  type="button"
+                  class="rs-password-toggle"
+                  data-password-toggle="login-password"
+                  aria-label="نمایش رمز عبور"
+                  aria-pressed="false"
+                  title="نمایش رمز عبور"
+                ></button>
+              </div>
+              <div id="login-password-error" class="rs-field-error hidden"></div>
+            </div>
+
+            <button type="submit" class="rs-btn rs-btn-primary rs-btn-lg w-full mt-1">
+              ورود به فضای کاری
+            </button>
+
+            <!-- دکمه‌های پر کردن سریع فیلدها جهت تست سریع -->
+            <div class="pt-4 mt-4 border-t space-y-2.5" style="border-color: var(--rs-border-subtle)">
+              <div class="text-[11.5px] font-medium rs-text-muted text-center">تکمیل سریع اطلاعات نمونه جهت ارزیابی</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" id="quick-fill-researcher" class="rs-btn rs-btn-secondary rs-btn-sm w-full">
+                  ورود سریع پژوهشگر
+                </button>
+                <button type="button" id="quick-fill-admin" class="rs-btn rs-btn-secondary rs-btn-sm w-full">
+                  ورود سریع ادمین
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- فرم ثبت‌نام پژوهشگر -->
+          <form id="register-form" class="space-y-4 hidden" novalidate>
+            <div>
+              <label for="reg-fullname" class="rs-label">نام و نام خانوادگی</label>
+              <input id="reg-fullname" type="text" autocomplete="name" class="rs-input" placeholder="مثال: امیرحسین مرادی" required />
+              <div id="reg-fullname-error" class="rs-field-error hidden"></div>
+            </div>
+
+            <div>
+              <label for="reg-email" class="rs-label">ایمیل</label>
+              <input id="reg-email" type="email" autocomplete="email" class="rs-input ltr-block" placeholder="researcher@rsatero.ir" required />
+              <div id="reg-email-error" class="rs-field-error hidden"></div>
+            </div>
+
+            <div>
+              <label for="reg-password" class="rs-label">رمز عبور</label>
+              <div class="rs-password-wrap">
+                <input id="reg-password" type="password" autocomplete="new-password" class="rs-input ltr-block" placeholder="حداقل ۸ کاراکتر شامل حروف و عدد" required />
+                <button
+                  type="button"
+                  class="rs-password-toggle"
+                  data-password-toggle="reg-password"
+                  aria-label="نمایش رمز عبور"
+                  aria-pressed="false"
+                  title="نمایش رمز عبور"
+                ></button>
+              </div>
+              <div id="reg-password-error" class="rs-field-error hidden"></div>
+            </div>
+
+            <div>
+              <label for="reg-confirm" class="rs-label">تکرار رمز عبور</label>
+              <div class="rs-password-wrap">
+                <input id="reg-confirm" type="password" autocomplete="new-password" class="rs-input ltr-block" placeholder="رمز عبور را مجدداً وارد کنید" required />
+                <button
+                  type="button"
+                  class="rs-password-toggle"
+                  data-password-toggle="reg-confirm"
+                  aria-label="نمایش تکرار رمز عبور"
+                  aria-pressed="false"
+                  title="نمایش تکرار رمز عبور"
+                ></button>
+              </div>
+              <div id="reg-confirm-error" class="rs-field-error hidden"></div>
+            </div>
+
+            <button type="submit" class="rs-btn rs-btn-primary rs-btn-lg w-full mt-1">
+              ایجاد حساب پژوهشگر
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <!-- ستون معرفی RSAtero و پیش‌نمایش کارت مقاله -->
+      <aside class="lg:col-span-7 rs-auth-showcase space-y-6" aria-label="معرفی سامانه RSAtero">
+        <div class="relative z-10 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);">
+            <span>Research &amp; Study Assistant</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+            مدیریت یکپارچه مقالات علمی، خلاصه‌نویسی ساختاریافته و یادداشت‌های کاملاً محرمانه
+          </h2>
+          <p class="text-sm leading-7" style="color: rgba(224, 231, 255, 0.86);">
+            کتابخانه پژوهشی خود را با دسته‌بندی موضوعی، برچسب‌های شخصی، پیگیری مستقل وضعیت مطالعه و اشتراک‌گذاری کنترل‌شده سازمان‌دهی کنید.
+          </p>
+        </div>
+
+        <!-- پیش‌نمایش زنده کارت مقاله -->
+        <div class="rs-preview-card z-10 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background: rgba(16, 185, 129, 0.22); color: #A7F3D0; border: 1px solid rgba(167, 243, 208, 0.3);">تکمیل‌شده</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium" style="background: rgba(255,255,255,0.12); color: #E0E7FF;">یادگیری ماشین و هوش مصنوعی</span>
+            </div>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md ltr-inline" style="background: rgba(15, 23, 42, 0.35); color: #C7D2FE;">DOI: 10.48550/arXiv.1706.03762</span>
+          </div>
+
+          <div>
+            <div class="text-base font-bold text-white leading-7">Attention Is All You Need: تحلیل معماری ترنسفورمر در پردازش دنباله‌ها</div>
+            <div class="text-xs mt-1" style="color: rgba(224, 231, 255, 0.78);">Ashish Vaswani, Noam Shazeer, Niki Parmar · NeurIPS 2017</div>
+          </div>
+
+          <div class="rounded-xl p-3 text-xs leading-6" style="background: rgba(15, 23, 42, 0.28); border: 1px solid rgba(255,255,255,0.1); color: rgba(241, 245, 249, 0.9);">
+            نکته محوری مقاله حذف کامل لایه‌های بازگشتی (RNN/LSTM) و جایگزینی آن با مکانیزم Multi-Head Self-Attention جهت موازی‌سازی کامل و کاهش عمق مسیر وابستگی‌ها است.
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11.5px]" style="color: rgba(224, 231, 255, 0.85);">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+              دفترچه یادداشت شخصی (محرمانه برای مالک)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+              اشتراک‌گذاری فقط‌خواندنی + دیدگاه علمی
+            </span>
+          </div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-xl p-3" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);">
+            <div class="text-lg font-bold text-white">۱۰۰٪</div>
+            <div class="text-[11px] mt-0.5" style="color: rgba(224, 231, 255, 0.8);">حریم خصوصی یادداشت‌ها</div>
+          </div>
+          <div class="rounded-xl p-3" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);">
+            <div class="text-lg font-bold text-white">Ctrl+K</div>
+            <div class="text-[11px] mt-0.5" style="color: rgba(224, 231, 255, 0.8);">پالت دستورات سراسری</div>
+          </div>
+          <div class="rounded-xl p-3" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);">
+            <div class="text-lg font-bold text-white">Zen</div>
+            <div class="text-[11px] mt-0.5" style="color: rgba(224, 231, 255, 0.8);">حالت مطالعه متمرکز</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="py-4 px-4 text-center text-xs rs-text-muted">
+    <span>RSAtero — سامانه مدیریت و مطالعه مقالات علمی</span>
+  </footer>
+
+  <script src="data/mock-db-fallback.js"></script>
+  <script src="assets/js/core/validators.js"></script>
+  <script src="assets/js/core/api-client.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/auth-service.js"></script>
+  <script src="assets/js/ui/icons.js"></script>
+  <script src="assets/js/ui/toast.js"></script>
+  <script src="assets/js/pages/auth.js"></script>
+</body>
+</html>

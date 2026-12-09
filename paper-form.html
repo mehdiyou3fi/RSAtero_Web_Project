@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSAtero — افزودن و ویرایش مقاله</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <script src="assets/js/ui/theme.js"></script>
+  <script src="assets/js/config/tailwind-config.js"></script>
+  <script src="assets/js/vendor/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body>
+  <div class="rs-shell">
+    <div id="rs-sidebar-host"></div>
+    <div class="rs-main-wrapper">
+      <div id="rs-header-host"></div>
+
+      <main class="rs-content max-w-4xl rs-animate-in">
+        <div id="pf-forbidden" class="hidden rs-card p-8 text-center space-y-3">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto font-bold tabular-nums" style="background:var(--rs-danger-bg); color:var(--rs-danger-fg);">403</div>
+          <h2 class="text-base font-bold rs-text-heading">دسترسی به ویرایش این مقاله مجاز نیست</h2>
+          <p class="text-sm rs-text-muted">تنها مالک مقاله امکان ویرایش مشخصات کتابشناختی یا جایگزینی فایل آن را دارد.</p>
+          <a href="library.html" class="rs-btn rs-btn-primary rs-btn-sm mt-2">بازگشت به کتابخانه من</a>
+        </div>
+
+        <form id="paper-form" class="rs-card-elevated p-6 sm:p-8 space-y-6" novalidate>
+          <div class="pb-4 border-b" style="border-color: var(--rs-border)">
+            <h2 id="pf-heading" class="text-base sm:text-lg font-bold rs-text-heading">ثبت مقاله جدید در کتابخانه شخصی</h2>
+            <p class="text-xs rs-text-muted mt-1">مقاله به‌صورت پیش‌فرض خصوصی ذخیره می‌شود و وضعیت مطالعه اولیه آن «در صف مطالعه» خواهد بود.</p>
+          </div>
+
+          <div id="pf-alert" class="hidden rs-callout rs-callout-danger" role="alert"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+            <div class="md:col-span-12">
+              <label for="pf-title" class="rs-label">عنوان مقاله <span class="rs-text-danger">*</span></label>
+              <input id="pf-title" type="text" class="rs-input" placeholder="عنوان کامل علمی مقاله به فارسی یا انگلیسی" required />
+              <div id="pf-title-error" class="rs-field-error hidden"></div>
+            </div>
+
+            <div class="md:col-span-8">
+              <label for="pf-authors" class="rs-label">نویسندگان <span class="rs-text-danger">*</span></label>
+              <input id="pf-authors" type="text" class="rs-input" placeholder="نام نویسندگان را با ویرگول جدا کنید" required />
+              <div id="pf-authors-error" class="rs-field-error hidden"></div>
+            </div>
+
+            <div class="md:col-span-4">
+              <label for="pf-year" class="rs-label">سال انتشار <span class="rs-text-danger">*</span></label>
+              <input id="pf-year" type="number" min="1900" max="2027" class="rs-input ltr-block tabular-nums" placeholder="2025" required />
+              <div id="pf-year-error" class="rs-field-error hidden"></div>
+            </div>
+
+            <div class="md:col-span-6">
+              <label for="pf-doi" class="rs-label">شناسه دیجیتال (DOI) — اختیاری</label>
+              <input id="pf-doi" type="text" class="rs-input ltr-block font-mono-code text-xs" placeholder="10.1109/CSICC.2024.104512" />
+              <p class="rs-help-text">برای جلوگیری از ثبت تکراری، یکتایی DOI در کتابخانه شخصی شما بررسی می‌شود.</p>
+              <div id="pf-doi-error" class="rs-field-error hidden"></div>
+            </div>
+
+            <div class="md:col-span-6">
+              <label for="pf-venue" class="rs-label">نام ژورنال یا کنفرانس</label>
+              <input id="pf-venue" type="text" class="rs-input" placeholder="مثال: NeurIPS 2024 یا فصلنامه مهندسی نرم‌افزار" />
+            </div>
+
+            <div class="md:col-span-6">
+              <label for="pf-category" class="rs-label">دسته‌بندی موضوعی <span class="rs-text-danger">*</span></label>
+              <select id="pf-category" class="rs-select" required></select>
+              <div id="pf-category-error" class="rs-field-error hidden"></div>
+            </div>
+
+            <div class="md:col-span-6">
+              <label for="pf-tags" class="rs-label">برچسب‌های شخصی (اختیاری)</label>
+              <input id="pf-tags" type="text" class="rs-input" placeholder="با ویرگول جدا کنید: ترنسفورمر، امنیت وب، سمینار" />
+              <p class="rs-help-text">برچسب‌ها صرفاً برای سازمان‌دهی کتابخانه شخصی شما هستند.</p>
+            </div>
+
+            <div class="md:col-span-12">
+              <label for="pf-abstract" class="rs-label">چکیده مقاله</label>
+              <textarea id="pf-abstract" rows="4" class="rs-textarea leading-7" placeholder="چکیده علمی و مسئله اصلی پژوهش..."></textarea>
+            </div>
+
+            <!-- بخش انتخاب فایل PDF -->
+            <div class="md:col-span-12">
+              <label for="pf-pdf" class="rs-label">فایل PDF مقاله <span id="pf-pdf-req" class="rs-text-danger">*</span></label>
+              <div class="rs-surface-subtle rounded-xl border-dashed p-4 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <input id="pf-pdf" type="file" accept=".pdf,application/pdf" class="rs-file-input text-xs rs-text-body cursor-pointer" />
+                  <button type="button" id="pf-use-sample-pdf" class="rs-btn rs-btn-secondary rs-btn-sm shrink-0">
+                    انتخاب فایل PDF نمونه معتبر
+                  </button>
+                </div>
+                <div id="pf-pdf-info" class="text-xs rs-text-muted">
+                  تنها فایل‌های معتبر با پسوند <span class="font-mono-code">.pdf</span> و حداکثر حجم ۲۰ مگابایت پذیرفته می‌شوند.
+                </div>
+                <div id="pf-pdf-error" class="rs-field-error hidden"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t flex flex-wrap items-center justify-end gap-3" style="border-color: var(--rs-border)">
+            <a href="library.html" class="rs-btn rs-btn-secondary">انصراف</a>
+            <button type="submit" id="pf-submit-btn" class="rs-btn rs-btn-accent">
+              ذخیره مقاله در کتابخانه
+            </button>
+          </div>
+        </form>
+      </main>
+
+      <div id="rs-footer-host"></div>
+    </div>
+  </div>
+
+  <script src="data/mock-db-fallback.js"></script>
+  <script src="assets/js/core/validators.js"></script>
+  <script src="assets/js/core/api-client.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/auth-service.js"></script>
+  <script src="assets/js/ui/icons.js"></script>
+  <script src="assets/js/ui/toast.js"></script>
+  <script src="assets/js/ui/modal.js"></script>
+  <script src="assets/js/ui/layout.js"></script>
+  <script src="assets/js/pages/paper-form.js"></script>
+</body>
+</html>

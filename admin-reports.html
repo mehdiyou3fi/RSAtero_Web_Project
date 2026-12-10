@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSAtero — گزارش‌های مدیریتی</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <script src="assets/js/ui/theme.js"></script>
+  <script src="assets/js/config/tailwind-config.js"></script>
+  <script src="assets/js/vendor/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body>
+  <div class="rs-shell">
+    <div id="rs-sidebar-host"></div>
+    <div class="rs-main-wrapper">
+      <div id="rs-header-host"></div>
+
+      <main class="rs-content space-y-6 rs-animate-in">
+        <!-- فیلتر بازه زمانی و انتخاب گزارش -->
+        <section class="rs-card p-5 space-y-4">
+          <div>
+            <h2 class="rs-section-title">گزارش‌های تحلیلی سامانه</h2>
+            <p class="rs-section-desc">
+              پایش فعالیت کاربران، مقالات پراشتراک، فضای مصرفی و توزیع وضعیت مطالعه در بازه زمانی دلخواه (بدون دسترسی به یادداشت‌های خصوصی)
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 pt-3.5 border-t items-end" style="border-color: var(--rs-border-subtle)">
+            <div class="lg:col-span-3">
+              <label for="rep-start" class="rs-label">از تاریخ</label>
+              <input id="rep-start" type="date" class="rs-input ltr-block" value="2026-10-01" />
+            </div>
+            <div class="lg:col-span-3">
+              <label for="rep-end" class="rs-label">تا تاریخ</label>
+              <input id="rep-end" type="date" class="rs-input ltr-block" value="2026-12-31" />
+            </div>
+            <div class="lg:col-span-4">
+              <label for="rep-category" class="rs-label">فیلتر دسته‌بندی (برای توزیع وضعیت مطالعه)</label>
+              <select id="rep-category" class="rs-select">
+                <option value="">همه دسته‌بندی‌ها</option>
+              </select>
+            </div>
+            <div class="lg:col-span-2">
+              <button type="button" id="rep-apply-btn" class="rs-btn rs-btn-accent w-full">اعمال فیلتر</button>
+            </div>
+          </div>
+
+          <div id="rep-error" class="hidden rs-callout rs-callout-danger" role="alert"></div>
+
+          <!-- تب انتخاب یکی از چهار گزارش مدیریتی -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-2" role="tablist">
+            <button type="button" data-report-tab="activeUsers" class="rs-btn rs-btn-primary text-xs justify-start">۱. کاربران فعال</button>
+            <button type="button" data-report-tab="mostShared" class="rs-btn rs-btn-secondary text-xs justify-start">۲. مقالات پراشتراک</button>
+            <button type="button" data-report-tab="storage" class="rs-btn rs-btn-secondary text-xs justify-start">۳. حجم داده‌ها و فضای مصرفی</button>
+            <button type="button" data-report-tab="statusDist" class="rs-btn rs-btn-secondary text-xs justify-start">۴. توزیع وضعیت مطالعه</button>
+          </div>
+        </section>
+
+        <!-- خلاصه آماری و نمودار گزارش فعال -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-4 rs-card p-5 space-y-4">
+            <div>
+              <h3 id="rep-chart-title" class="rs-section-title">نمودار تحلیلی گزارش</h3>
+              <p id="rep-chart-subtitle" class="rs-section-desc"></p>
+            </div>
+            <div id="rep-chart-host"></div>
+          </div>
+
+          <div class="lg:col-span-8 rs-card overflow-hidden">
+            <div class="px-5 py-4 border-b flex items-center justify-between gap-2" style="border-color: var(--rs-border)">
+              <h3 id="rep-table-title" class="rs-section-title">جدول داده‌های گزارش</h3>
+              <span id="rep-rows-badge" class="rs-badge rs-badge-neutral">۰ ردیف</span>
+            </div>
+            <div id="rep-table-host" class="rs-table-wrap rs-table-compact border-0 rounded-none"></div>
+          </div>
+        </section>
+      </main>
+
+      <div id="rs-footer-host"></div>
+    </div>
+  </div>
+
+  <script src="data/mock-db-fallback.js"></script>
+  <script src="assets/js/core/validators.js"></script>
+  <script src="assets/js/core/api-client.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/auth-service.js"></script>
+  <script src="assets/js/ui/icons.js"></script>
+  <script src="assets/js/ui/toast.js"></script>
+  <script src="assets/js/ui/modal.js"></script>
+  <script src="assets/js/ui/charts.js"></script>
+  <script src="assets/js/ui/layout.js"></script>
+  <script src="assets/js/pages/admin-reports.js"></script>
+</body>
+</html>

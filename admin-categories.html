@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSAtero — مدیریت دسته‌بندی‌ها</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <script src="assets/js/ui/theme.js"></script>
+  <script src="assets/js/config/tailwind-config.js"></script>
+  <script src="assets/js/vendor/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body>
+  <div class="rs-shell">
+    <div id="rs-sidebar-host"></div>
+    <div class="rs-main-wrapper">
+      <div id="rs-header-host"></div>
+
+      <main class="rs-content space-y-6 rs-animate-in">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- فرم ایجاد دسته‌بندی موضوعی جدید -->
+          <section class="lg:col-span-4 rs-card p-5 h-fit space-y-4">
+            <div>
+              <h2 class="rs-section-title">ایجاد دسته‌بندی موضوعی</h2>
+              <p class="text-xs rs-text-muted mt-1">دسته‌بندی‌های موضوعی در سراسر سامانه برای طبقه‌بندی مقالات پژوهشگران در دسترس قرار می‌گیرند.</p>
+            </div>
+            <form id="ac-create-form" class="space-y-4">
+              <div>
+                <label for="ac-name" class="rs-label">عنوان دسته‌بندی <span class="rs-text-danger">*</span></label>
+                <input id="ac-name" type="text" class="rs-input" placeholder="مثال: بینایی ماشین" required />
+              </div>
+              <div>
+                <label for="ac-desc" class="rs-label">توضیحات</label>
+                <textarea id="ac-desc" rows="3" class="rs-textarea leading-6" placeholder="شرح کوتاه موضوع مقالات این دسته‌بندی..."></textarea>
+              </div>
+              <div id="ac-error" class="hidden rs-callout rs-callout-danger" role="alert"></div>
+              <button type="submit" class="rs-btn rs-btn-accent w-full">ثبت دسته‌بندی جدید</button>
+            </form>
+          </section>
+
+          <!-- جدول دسته‌بندی‌های موجود -->
+          <section class="lg:col-span-8 rs-card overflow-hidden">
+            <div class="px-5 py-4 border-b flex flex-wrap items-center justify-between gap-2" style="border-color: var(--rs-border)">
+              <div>
+                <h3 class="rs-section-title">فهرست دسته‌بندی‌های موضوعی</h3>
+                <p class="rs-section-desc">امکان ویرایش عنوان و توضیحات و نیز فعال یا غیرفعال‌سازی هر دسته‌بندی بدون حذف سوابق مقالات</p>
+              </div>
+              <span id="ac-count-badge" class="rs-badge rs-badge-teal">۰ دسته‌بندی</span>
+            </div>
+            <div id="ac-table-host" class="rs-table-wrap border-0 rounded-none"></div>
+          </section>
+        </div>
+      </main>
+
+      <div id="rs-footer-host"></div>
+    </div>
+  </div>
+
+  <script src="data/mock-db-fallback.js"></script>
+  <script src="assets/js/core/validators.js"></script>
+  <script src="assets/js/core/api-client.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/auth-service.js"></script>
+  <script src="assets/js/ui/icons.js"></script>
+  <script src="assets/js/ui/toast.js"></script>
+  <script src="assets/js/ui/modal.js"></script>
+  <script src="assets/js/ui/layout.js"></script>
+  <script src="assets/js/pages/admin-categories.js"></script>
+</body>
+</html>

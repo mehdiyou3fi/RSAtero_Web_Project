@@ -1,6 +1,6 @@
 .DS_Store
 Thumbs.db
-docs/PHASE2_REPORT.md
-docs/phase2-report.html
-*.pdf
-*.zip
+.vscode/
+.idea/
+node_modules/
+*.log

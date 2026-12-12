@@ -46,37 +46,6 @@ RSAtero-Phase2/
 │       ├── core/               # api-client.js, auth-service.js, store.js, validators.js
 │       ├── ui/                 # theme.js, icons.js, layout.js, modal.js, toast.js, charts.js
 │       └── pages/              # کنترلر اختصاصی هر یک از ۱۱ صفحه
-├── data/
-│   ├── mock-db.json            # منبع اصلی داده‌های نمونه (قرارداد نهایی JSON — ۱۳ جدول)
-│   └── mock-db-fallback.js     # نسخه همگام برای اجرای بدون خطا در پروتکل file://
-└── docs/
-    ├── PHASE2_REPORT.md        # گزارش جامع تحویل فاز دوم
-    ├── phase2-report.html      # نسخه HTML آماده چاپ / ذخیره PDF با فونت Vazirmatn
-    ├── JSON_SCHEMA.md          # مستند کامل ساختار نهایی JSON
-    ├── TRACEABILITY_MATRIX.md  # جدول ردیابی صفحات به نیازمندی‌ها و Use Caseهای فاز اول
-    └── TESTING_GUIDE.md        # حساب‌های آزمایشی و راهنمای تست قابلیت‌ها
-```
-
----
-
-## روش اجرا
-
-### ۱. اجرا با سرور محلی (بارگذاری مستقیم `data/mock-db.json` با Fetch API)
-```bash
-python3 -m http.server 8080
-# سپس در مرورگر باز کنید: http://localhost:8080/index.html
-```
-همچنین می‌توانید فایل `index.html` را با افزونه **Live Server** در VS Code اجرا کنید.
-
-### ۲. اجرای مستقیم بدون سرور (`file://`)
-باز کردن مستقیم `index.html` در مرورگر نیز بدون خطا کار می‌کند؛ در این حالت داده‌ها به‌صورت خودکار از `data/mock-db-fallback.js` (دقیقاً همگام با `data/mock-db.json`) بارگذاری شده و تغییرات آزمایشی در `localStorage` ذخیره می‌شوند.
-
----
-
-## مستندات فاز دوم
-
-- [گزارش کامل فاز دوم (Markdown)](docs/PHASE2_REPORT.md)
-- [نسخه آماده چاپ / PDF گزارش فاز دوم (HTML)](docs/phase2-report.html)
-- [ساختار نهایی JSON پروژه](docs/JSON_SCHEMA.md)
-- [جدول ردیابی صفحات به نیازمندی‌های فاز اول](docs/TRACEABILITY_MATRIX.md)
-- [راهنمای تست و حساب‌های نمونه](docs/TESTING_GUIDE.md)
+└── data/
+    ├── mock-db.json            # منبع اصلی داده‌های نمونه (قرارداد نهایی JSON — ۱۳ جدول)
+    └── mock-db-fallback.js     # نسخه همگام برای اجرای بدون خطا در پروتکل file://

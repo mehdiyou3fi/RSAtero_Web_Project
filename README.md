@@ -49,3 +49,33 @@ RSAtero-Phase2/
 └── data/
     ├── mock-db.json            # منبع اصلی داده‌های نمونه (قرارداد نهایی JSON — ۱۳ جدول)
     └── mock-db-fallback.js     # نسخه همگام برای اجرای بدون خطا در پروتکل file://
+```
+
+---
+
+## روش اجرا
+
+### ۱. اجرا با سرور محلی (بارگذاری مستقیم `data/mock-db.json` با Fetch API)
+```bash
+python3 -m http.server 8080
+# سپس در مرورگر باز کنید: http://localhost:8080/index.html
+```
+همچنین می‌توانید فایل `index.html` را با افزونه **Live Server** در VS Code اجرا کنید.
+
+### ۲. اجرای مستقیم بدون سرور (`file://`)
+باز کردن مستقیم `index.html` در مرورگر نیز بدون خطا کار می‌کند؛ در این حالت داده‌ها به‌صورت خودکار از `data/mock-db-fallback.js` (دقیقاً همگام با `data/mock-db.json`) بارگذاری شده و تغییرات آزمایشی در `localStorage` ذخیره می‌شوند.
+
+---
+
+## برنامه فاز بعدی (مهاجرت به Backend و Razor Pages)
+
+مطابق معماری فنی تعریف‌شده در مستند فاز اول، در فاز سوم پروژه به بستر **ASP.NET Core (C#)** و **Razor Pages** منتقل خواهد شد:
+- انتقال صفحات HTML و سیستم طراحی (`design-system.css` و `components.css`) به قالب `_Layout.cshtml` و صفحات `.cshtml`.
+- پیاده‌سازی لایه دسترسی به داده و هویت با **Entity Framework Core**، **ASP.NET Core Identity** (کلید `int`) و پایگاه داده **Microsoft SQL Server**.
+- اعمال امنیت سمت سرور شامل توکن ضدجعل (`RequestVerificationToken`) در درخواست‌های `Fetch API`، کنترل دسترسی مبتنی بر مالکیت منبع (مقابله با `IDOR`)، بررسی وضعیت `IsActive` حساب کاربران و اعتبارسنجی سه لایه فایل‌ها (`Magic Bytes`).
+
+---
+
+## Project Status
+
+> **Work in Progress (Active Development):** This repository currently implements **Phase 2 (Frontend & Mock JSON Data)**. Backend integration with ASP.NET Core Razor Pages, Entity Framework Core, and SQL Server is planned for upcoming phases and will be updated continuously.
